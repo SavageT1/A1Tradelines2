@@ -5,7 +5,7 @@ export const site = {
   url: 'https://a1tradelines.com',
   description:
     'A1 Tradelines is a transparent marketplace to buy seasoned authorized-user tradelines. Compare account age, credit limit, utilization, and bureau reporting, then buy with our posting guarantee: reassignment or refund per the purchase agreement.',
-  streetAddress: '522 N Central Ave #831',
+  streetAddress: '522 N Central Ave',
   city: 'Phoenix',
   state: 'AZ',
   postalCode: '85004',
