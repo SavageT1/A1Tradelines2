@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog',
     '/blog/credit-report-checklist-before-buying-tradeline',
     '/links',
+    '/blog/what-is-a-tradeline',
     '/about',
     '/contact',
     '/reviews',

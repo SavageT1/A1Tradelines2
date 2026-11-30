@@ -49,14 +49,14 @@ export function BookingModal({
   const isCallback = variant === 'callback'
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-background" role="dialog" aria-modal="true" aria-label={isCallback ? 'Request a callback' : 'Book your free consultation'}>
+    <div className="fixed inset-0 z-50 flex flex-col bg-background" role="dialog" aria-modal="true" aria-label={isCallback ? 'Request a callback' : 'Get your free analysis'}>
       <header className="flex items-center justify-between border-b border-border px-5 py-4">
         <span className="font-sans text-lg font-semibold tracking-[-0.04em]">
-          {site.name} <span className="font-normal text-primary">{isCallback ? 'Callback request' : 'Free consultation'}</span>
+          {site.name} <span className="font-normal text-primary">{isCallback ? 'Callback request' : 'Free analysis'}</span>
         </span>
         <button
           onClick={onClose}
-          aria-label="Close consultation"
+          aria-label="Close free analysis"
           className="inline-flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground hover:bg-secondary"
         >
           <X className="size-5" />
@@ -65,7 +65,7 @@ export function BookingModal({
 
       <div className="flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-2xl px-5 py-8 lg:py-12">
-          <h1 className="text-balance text-3xl font-semibold tracking-[-0.04em]">{isCallback ? 'Have us call you back' : 'Reserve your free consultation'}</h1>
+          <h1 className="text-balance text-3xl font-semibold tracking-[-0.04em]">{isCallback ? 'Have us call you back' : 'Get your free analysis'}</h1>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
             {isCallback
               ? 'Drop your details below and a specialist will call you back. No pressure, and no payment talk until you decide a tradeline is the right fit.'

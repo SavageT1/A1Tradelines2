@@ -60,8 +60,8 @@ export function SiteHeader() {
           <CallLink source="header_desktop" className="inline-flex items-center justify-center rounded-full border border-border p-2 text-primary transition-colors hover:bg-secondary" aria-label={`Call ${site.name} at ${site.phone}`} title={`Call ${site.phone}`}>
             <Phone className="size-4" />
           </CallLink>
-          <Link href="/inventory" className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5">
-            View tradelines <ArrowUpRight className="ml-1 inline size-4" />
+          <Link href="/contact" className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5">
+            Find my fit in 60 seconds <ArrowUpRight className="ml-1 inline size-4" />
           </Link>
         </div>
 

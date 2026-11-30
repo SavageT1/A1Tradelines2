@@ -334,7 +334,7 @@ export function LiveInventory() {
                             onClick={() => setBookingOpen(true)}
                             className="inline-flex items-center rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
                           >
-                            Get my free analysis <ArrowUpRight className="ml-1 size-4" />
+                            Find my fit in 60 seconds <ArrowUpRight className="ml-1 size-4" />
                           </button>
                         </div>
                       </div>
