@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 const posts = [
   { category: 'Credit education', title: 'Before You Buy a Tradeline, Check These 5 Things on Your Credit Reports', href: '/blog/credit-report-checklist-before-buying-tradeline', excerpt: 'A practical checklist for reviewing your reports, spotting errors, and asking informed questions before you compare options.', date: 'November 19, 2026', read: '6 min read' },
   { category: 'Credit basics', title: 'What is a tradeline?', href: '/blog/what-is-a-tradeline', excerpt: 'A simple explanation of authorized-user tradelines, how they report, and what buyers should know before getting started.', date: 'May 14, 2026', read: '4 min read' },
-  { category: 'Buying guide', title: 'How to compare tradelines', excerpt: 'The five details that matter most when you are reviewing available tradelines: age, limit, utilization, bureaus, and timing.', date: 'May 8, 2026', read: '5 min read' },
-  { category: 'Expectations', title: 'When will a tradeline post?', excerpt: 'Understand statement dates, reporting windows, and why timing can vary from one tradeline to another.', date: 'April 29, 2026', read: '3 min read' },
-  { category: 'Credit education', title: 'What a tradeline can—and cannot—do', excerpt: 'Set realistic expectations with a clear look at how a tradeline may support a credit profile without promising a specific score.', date: 'April 17, 2026', read: '6 min read' },
+  { category: 'Buying guide', title: 'How to compare tradelines', href: '/blog/how-to-compare-tradelines', excerpt: 'The five details that matter most when you are reviewing available tradelines: age, limit, utilization, bureaus, and timing.', date: 'May 8, 2026', read: '5 min read' },
+  { category: 'Expectations', title: 'When will a tradeline post?', href: '/blog/when-will-a-tradeline-post', excerpt: 'Understand statement dates, reporting windows, and why timing can vary from one tradeline to another.', date: 'April 29, 2026', read: '3 min read' },
+  { category: 'Credit education', title: 'What a tradeline can—and cannot—do', href: '/blog/what-a-tradeline-can-and-cannot-do', excerpt: 'Set realistic expectations with a clear look at how a tradeline may support a credit profile without promising a specific score.', date: 'April 17, 2026', read: '6 min read' },
 ]
 
 export default function BlogPage() {

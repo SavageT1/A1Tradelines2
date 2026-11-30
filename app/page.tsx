@@ -17,11 +17,13 @@ const steps = [
 ]
 
 const faqs = [
-  ['Will this hurt my credit?', 'No. Becoming an authorized user requires no hard credit inquiry — your credit is never pulled just to get started with us.'],
-  ['Is my personal information safe?', 'Yes, absolutely. Your information is protected with encryption across all of our systems. We only ever collect what is necessary to serve you, and it is never sold or shared.'],
-  ['How quickly can I get started?', 'Immediately. You can reserve your tradeline in seconds — when it posts depends on the statement closing date shown on each tradeline listing.'],
-  ['What if the tradeline does not post?', 'You are covered. If your tradeline does not post as promised, we will reassign you a new tradeline or give you a full refund.'],
-  ['Do you offer business services?', 'Yes. We are partnered with UmbrellaFormation.com — they offer a full suite of business services, from start to finish.'],
+  ['What is an authorized-user tradeline?', 'It is a credit account where the account owner adds you as an authorized user. The account history may then appear on your credit report, depending on how the card issuer reports. Read our plain-English guide: "What is a tradeline?"'],
+  ['Will a tradeline raise my credit score?', 'We cannot promise a score change. Results depend on your profile, the account\'s age, limit, and reporting, and scoring models can discount authorized-user accounts. Read "What a tradeline can and cannot do" before you decide.'],
+  ['Does the free analysis pull my credit?', 'No. The free analysis does not need your SSN or a credit pull. It takes about 60 seconds, and we use your answers to suggest options that fit your goals.'],
+  ['How long until a tradeline posts?', 'It depends on the card issuer\'s reporting schedule, so timing varies by account. Many accounts show within one or two statement cycles. The closing date for each listing is shown before you buy.'],
+  ['What if the tradeline does not post?', 'Your posting guarantee is set out in your purchase agreement. It covers reassignment or a refund under the terms of that agreement, so read it before you pay.'],
+  ['Is buying a tradeline legal?', 'Buying an authorized-user tradeline is not against the law, but lenders and scoring models can discount them. We explain those limits up front so you can decide with the full picture.'],
+  ['Can I talk to someone before I buy?', 'Yes. Call or text 908-767-5309, or request a callback, and a specialist will walk you through the listings and the purchase terms.'],
 ]
 
 function CreditScoreMeter() {
