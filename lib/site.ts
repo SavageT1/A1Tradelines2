@@ -10,8 +10,6 @@ export const site = {
   smsHref: 'sms:+19087675309',
   email: 'info@a1tradelines.com',
   emailHref: 'mailto:info@a1tradelines.com',
-  city: 'Newark',
-  state: 'NJ',
   guarantee: 'If your tradeline does not post, you are covered by reassignment or refund under your purchase agreement.',
   bookingToken: 'eXgzNXRrM1gyVXN3ZTBkMWo0U2xidz09',
   bookingUrl: 'https://app.tradelinescore.com/authorized-user-tradeline/eXgzNXRrM1gyVXN3ZTBkMWo0U2xidz09',

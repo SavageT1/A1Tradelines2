@@ -70,12 +70,6 @@ export default function RootLayout({
               telephone: site.phone,
               email: site.email,
               areaServed: 'US',
-              address: {
-                '@type': 'PostalAddress',
-                addressLocality: site.city,
-                addressRegion: site.state,
-                addressCountry: 'US',
-              },
               contactPoint: {
                 '@type': 'ContactPoint',
                 telephone: site.phone,
