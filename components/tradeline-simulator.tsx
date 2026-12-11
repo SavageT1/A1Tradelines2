@@ -14,7 +14,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import type { Tradeline } from '@/app/api/inventory/route'
-import { BookingModal } from '@/components/booking-modal'
+import { BookingModal, type SelectedTradeline } from '@/components/booking-modal'
 import { trackEvent } from '@/lib/analytics'
 import { ContactCtas } from '@/components/contact-ctas'
 
@@ -139,6 +139,18 @@ export function TradelineSimulator() {
     ? {
         goal: `Simulated impact for ${selected.lender} — ${usd(selected.limit)} limit, ${selected.accountAge}`,
         timeline: 'As soon as possible',
+      }
+    : undefined
+
+  // Carry the visitor's pick into the booking flow (and the GHL
+  // submission) so the modal shows and saves exactly which tradeline
+  // they simulated — same pattern as the live inventory.
+  const selectedTradeline: SelectedTradeline | undefined = selected
+    ? {
+        bank: selected.lender,
+        limit: selected.limit,
+        age: selected.accountAge,
+        price: selected.price,
       }
     : undefined
 
@@ -486,7 +498,7 @@ export function TradelineSimulator() {
         )}
       </section>
 
-      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} answers={answers} source="simulator" />
+      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} answers={answers} source="simulator" tradeline={selectedTradeline} />
     </div>
   )
 }

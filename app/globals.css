@@ -124,8 +124,13 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
 .marquee-card--ivory { background: linear-gradient(140deg, oklch(0.6 0.04 145), oklch(0.44 0.06 150)); }
 .marquee-card--forest { background: linear-gradient(140deg, oklch(0.33 0.09 153), oklch(0.22 0.07 155)); }
 
+@media (max-width: 767px) {
+  /* Keep the floating score meter above the sticky mobile CTA bar. */
+  .score-meter { bottom: 5.25rem; }
+}
+
 @media (max-width: 640px) {
-  .score-meter { right: 1rem; bottom: 1rem; width: calc(100vw - 2rem); }
+  .score-meter { right: 1rem; width: calc(100vw - 2rem); }
   .marquee-card { width: 12rem; height: 7.5rem; }
 }
 

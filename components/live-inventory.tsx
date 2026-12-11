@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react'
 import Image from 'next/image'
 import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, CalendarClock, ChevronDown, CreditCard, HelpCircle, RefreshCw, TrendingUp } from 'lucide-react'
 import type { Tradeline } from '@/app/api/inventory/route'
-import { BookingModal } from '@/components/booking-modal'
+import { BookingModal, type SelectedTradeline } from '@/components/booking-modal'
 import { trackEvent } from '@/lib/analytics'
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json())
@@ -115,6 +115,7 @@ export function LiveInventory() {
   const [sort, setSort] = useState<{ key: SortKey; dir: Dir }>({ key: 'best', dir: 'desc' })
   const [bookingOpen, setBookingOpen] = useState(false)
   const [expandedId, setExpandedId] = useState<string | number | null>(null)
+  const [selectedTradeline, setSelectedTradeline] = useState<SelectedTradeline | undefined>(undefined)
 
   const tradelines = useMemo(() => {
     const list = data?.tradelines ?? []
@@ -166,6 +167,14 @@ export function LiveInventory() {
         limit: t.limit,
         age_years: t.ageYears,
       })
+      // Remember the pick so the booking flow (and the GHL submission)
+      // can show and save exactly which tradeline they are asking about.
+      setSelectedTradeline({
+        bank: t.lender,
+        limit: t.limit,
+        age: t.accountAge,
+        price: t.price,
+      })
     }
     setExpandedId(isOpen ? null : t.id)
   }
@@ -216,6 +225,21 @@ export function LiveInventory() {
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="h-16 animate-pulse rounded-lg border border-border bg-card" />
           ))}
+        </div>
+      ) : tradelines.length === 0 ? (
+        <div className="mt-6 rounded-xl border border-border bg-card p-8 text-center">
+          <p className="font-medium">Live inventory is being refreshed</p>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+            Our tradeline feed updates in real time and is reloading right now. Tell us what you are
+            looking for and a specialist will match you with the best available lines — free, no
+            obligation.
+          </p>
+          <button
+            onClick={() => setBookingOpen(true)}
+            className="mt-5 inline-flex items-center rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
+          >
+            Request a free consultation <ArrowUpRight className="ml-1 size-4" />
+          </button>
         </div>
       ) : (
         <>
@@ -347,7 +371,12 @@ export function LiveInventory() {
         </>
       )}
 
-      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} source="inventory" />
+      <BookingModal
+        open={bookingOpen}
+        onClose={() => setBookingOpen(false)}
+        source="inventory"
+        tradeline={selectedTradeline}
+      />
     </div>
   )
 }

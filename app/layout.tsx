@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import type { Metadata, Viewport } from 'next'
 import { site } from '@/lib/site'
+import { MobileCtaBar } from '@/components/mobile-cta-bar'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -87,6 +88,10 @@ export default function RootLayout({
           }}
         />
         {children}
+        {/* Spacer matching the fixed mobile CTA bar height so the bar
+            never covers page content; the bar itself is md:hidden. */}
+        <div aria-hidden="true" className="h-[calc(4rem+env(safe-area-inset-bottom))] md:hidden" />
+        <MobileCtaBar />
         {process.env.NODE_ENV === 'production' && <Analytics />}
         {process.env.NODE_ENV === 'production' && (
           <>

@@ -4,6 +4,7 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { JsonLd, faqSchema } from '@/components/json-ld'
 import { ContactCtas } from '@/components/contact-ctas'
+import { EducationBridgeCta } from '@/components/education-bridge-cta'
 import { HighlightTradelines } from '@/components/highlight-tradelines'
 import { FeaturedTradelines } from '@/components/featured-tradelines'
 import { site } from '@/lib/site'
@@ -87,6 +88,10 @@ export function ServicePage({ content }: { content: ServiceContent }) {
             </div>
           </div>
         </section>
+
+        {(content.slug === 'authorized-user-tradelines' || content.slug === 'seasoned-tradelines') && (
+          <EducationBridgeCta />
+        )}
 
         <SiteFooter />
       </main>

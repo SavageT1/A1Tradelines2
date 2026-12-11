@@ -1,9 +1,11 @@
 'use client'
 
 import useSWR from 'swr'
+import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { Tradeline } from '@/app/api/inventory/route'
+import { BookingModal } from '@/components/booking-modal'
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json())
 const usd = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
@@ -63,12 +65,32 @@ export function HomeInventoryPreview() {
   const { data, error, isLoading } = useSWR<{ tradelines: Tradeline[] }>('/api/inventory', fetcher, {
     revalidateOnFocus: false,
   })
+  const [bookingOpen, setBookingOpen] = useState(false)
 
   const top = !data?.tradelines?.length
     ? []
     : [...data.tradelines].sort((a, b) => qualityScore(b) - qualityScore(a)).slice(0, 6)
 
-  if (error || (!isLoading && top.length === 0)) return null
+  if (error || (!isLoading && top.length === 0)) {
+    return (
+      <div className="md:hidden">
+        <div className="rounded-2xl border border-border bg-background p-5 text-center shadow-sm">
+          <p className="text-sm font-semibold tracking-tight">Live inventory is being refreshed</p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+            Our tradeline feed updates in real time and is reloading right now. Request a free
+            consultation and a specialist will match you with the best available lines.
+          </p>
+          <button
+            onClick={() => setBookingOpen(true)}
+            className="mt-4 inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground"
+          >
+            Request a free consultation <ArrowUpRight className="ml-1 size-4" />
+          </button>
+        </div>
+        <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} source="home_inventory" />
+      </div>
+    )
+  }
 
   return (
     <div className="md:hidden">

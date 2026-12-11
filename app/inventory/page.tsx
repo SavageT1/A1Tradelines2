@@ -32,6 +32,7 @@ export default function InventoryPage() {
         </section>
 
         <section className="mx-auto max-w-7xl px-6 pb-20 lg:px-10 lg:pb-28">
+          <p className="mb-6 font-mono text-xs font-medium uppercase tracking-[0.18em] text-primary">Buy 2 tradelines, save $100 · Buy 3 or more, save $250</p>
           <LiveInventory />
           <InventoryGuarantee />
           <p className="mt-8 max-w-2xl text-xs leading-5 text-muted-foreground">

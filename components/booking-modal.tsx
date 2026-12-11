@@ -12,12 +12,25 @@ const summaryLabels: Record<string, string> = {
   budget: 'Budget',
 }
 
+/** A tradeline the visitor picked (e.g. expanded in the live inventory)
+    whose details ride into the booking flow and the GHL submission. */
+export type SelectedTradeline = {
+  bank: string
+  limit: number
+  age: string
+  price: number
+}
+
+const usd = (n: number) =>
+  n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+
 export function BookingModal({
   open,
   onClose,
   answers,
   source,
   variant = 'reserve',
+  tradeline,
 }: {
   open: boolean
   onClose: () => void
@@ -26,6 +39,8 @@ export function BookingModal({
   source?: string
   /** 'reserve' = standard free-consultation framing; 'callback' = "call me back" framing */
   variant?: 'reserve' | 'callback'
+  /** The tradeline the visitor was looking at, if any. */
+  tradeline?: SelectedTradeline
 }) {
   useEffect(() => {
     if (!open) return
@@ -72,6 +87,17 @@ export function BookingModal({
               : 'Share your details below and one of our specialists will reach out to confirm the tradelines that fit your goals. No payment is collected until you confirm your pick is the right fit.'}
           </p>
 
+          {tradeline && (
+            <>
+              <p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-primary">You&rsquo;re asking about</p>
+              <div className="mt-3 rounded-xl border border-border bg-secondary/50 px-4 py-3">
+                <p className="text-sm font-medium leading-snug">
+                  {tradeline.bank} — {usd(tradeline.limit)} limit · {tradeline.age} old · {usd(tradeline.price)}
+                </p>
+              </div>
+            </>
+          )}
+
           {summaryEntries.length > 0 && (
             <>
               <p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-primary">Your assessment</p>
@@ -89,18 +115,25 @@ export function BookingModal({
           )}
 
           <div className="mt-8">
-            {/* Quiz answers ride along as GHL custom-field prefill params so
-                they are saved on the contact record when the form submits. */}
+            {/* Quiz answers and the selected tradeline ride along as GHL
+                custom-field prefill params (bare query keys) so they are
+                saved on the contact record when the form submits. */}
             <GhlForm
-              prefill={
-                answers
-                  ? {
-                      quiz_goal: answers.goal ?? '',
-                      quiz_timeline: answers.timeline ?? '',
-                      quiz_budget: answers.budget ?? '',
-                    }
-                  : undefined
-              }
+              prefill={(() => {
+                const prefill: Record<string, string> = {}
+                if (answers) {
+                  prefill.quiz_goal = answers.goal ?? ''
+                  prefill.quiz_timeline = answers.timeline ?? ''
+                  prefill.quiz_budget = answers.budget ?? ''
+                }
+                if (tradeline) {
+                  prefill.tradeline_bank = tradeline.bank
+                  prefill.tradeline_limit = String(tradeline.limit)
+                  prefill.tradeline_age = tradeline.age
+                  prefill.tradeline_price = String(tradeline.price)
+                }
+                return Object.keys(prefill).length > 0 ? prefill : undefined
+              })()}
             />
           </div>
         </div>
