@@ -34,6 +34,7 @@ export function LeadForm({
   tradeline?: SelectedTradeline
   source?: string
 }) {
+  // Keep only campaign labels and a path, never form values or raw query strings.
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
@@ -62,6 +63,18 @@ export function LeadForm({
     setError('')
     setStatus('sending')
     try {
+      const url = new URL(window.location.href)
+      const label = (name: string) => {
+        const value = url.searchParams.get(name) ?? ''
+        return /^[a-zA-Z0-9_-]{1,80}$/.test(value) ? value : ''
+      }
+      const attribution = {
+        landing_path: url.pathname,
+        utm_source: label('utm_source'),
+        utm_medium: label('utm_medium'),
+        utm_campaign: label('utm_campaign'),
+        utm_content: label('utm_content'),
+      }
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -80,12 +93,13 @@ export function LeadForm({
           tradeline_limit: tradeline ? String(tradeline.limit) : '',
           tradeline_age: tradeline?.age ?? '',
           tradeline_price: tradeline ? String(tradeline.price) : '',
-          page_url: window.location.href,
+          page_url: url.origin + url.pathname,
+          ...attribution,
           company,
         }),
       })
       if (!res.ok) throw new Error(`lead submit failed: ${res.status}`)
-      trackEvent('assessment_submitted', { source: source ?? 'website_form' })
+      trackEvent('assessment_submitted', { source: source ?? 'website_form', form_location: url.pathname })
       window.location.assign('/booking-confirmed')
     } catch {
       setStatus('error')
