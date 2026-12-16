@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/inventory',
     '/simulator',
     '/pricing',
+    '/compare-tradelines',
     '/tradelines',
     '/authorized-user-tradelines',
     '/buy-tradelines',
