@@ -1,3 +1,4 @@
+import { LeadForm } from '@/components/lead-form'
 import Link from 'next/link'
 import { ArrowUpRight, Check, ShieldCheck } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
@@ -33,6 +34,11 @@ export function ServicePage({ content }: { content: ServiceContent }) {
             <h1 className="text-balance font-sans text-5xl font-semibold leading-[0.98] tracking-[-0.06em] sm:text-6xl lg:text-7xl">
               <HighlightTradelines text={content.title} /> <span className="text-primary">{content.highlight}</span>
             </h1>
+            <nav aria-label="Reader shortcuts" className="mt-5 flex flex-wrap gap-5 text-sm font-medium underline underline-offset-4">
+              <Link href="/compare-tradelines">Free comparison worksheet</Link>
+              <Link href="/pricing">Check pricing</Link>
+              <a href="#ask-a1">Ask A1 a question</a>
+            </nav>
             <p className="mt-8 max-w-2xl text-pretty text-lg leading-7 text-muted-foreground">{content.intro}</p>
             <div className="mt-8">
               <ContactCtas
@@ -73,6 +79,11 @@ export function ServicePage({ content }: { content: ServiceContent }) {
           </div>
         </section>
 
+        <section className="mx-auto max-w-3xl space-y-4 px-6 pb-12 leading-7">
+          <h2 className="text-2xl font-semibold">How do I choose a tradeline?</h2>
+          <p>Start with the <Link className="underline" href="/blog/credit-report-checklist-before-buying-tradeline">credit report checklist</Link>. Then compare the full fee, number of billing cycles and expected reporting dates. Account age and placement length are different.</p>
+          <p>Read <Link className="underline" href="/how-tradelines-work">how placements work</Link>, review the <Link className="underline" href="/refund-policy">non-posting terms</Link> and <Link className="underline" href="/inventory">view available options</Link>. Confirm the written terms before ordering. Reporting and credit outcomes can vary.</p>
+        </section>
         <FeaturedTradelines />
 
         <section className="border-t border-border bg-secondary/30">
@@ -93,6 +104,11 @@ export function ServicePage({ content }: { content: ServiceContent }) {
           <EducationBridgeCta />
         )}
 
+        <section id="ask-a1" className="mx-auto max-w-2xl scroll-mt-24 space-y-5 px-6 py-16">
+          <h2 className="text-3xl font-semibold">Ask A1 about pricing or timing</h2>
+          <p>Request a follow-up about an offer or its terms. Please keep credit reports and account numbers private.</p>
+          <LeadForm source={content.slug} />
+        </section>
         <SiteFooter />
       </main>
     </>
