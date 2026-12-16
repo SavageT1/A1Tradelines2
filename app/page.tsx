@@ -9,7 +9,7 @@ import { CardMarquee } from '@/components/card-marquee'
 import { BookingModal } from '@/components/booking-modal'
 import { AssessmentQuiz } from '@/components/assessment-quiz'
 import { HomeInventoryPreview } from '@/components/home-inventory-preview'
-import { GhlForm } from '@/components/ghl-form'
+import { LeadForm } from '@/components/lead-form'
 
 const steps = [
   { number: '01', title: 'Browse available tradelines', body: 'Review card type, account age, credit limit, utilization, and pricing before you choose an option.' },
@@ -93,7 +93,7 @@ export default function Page() {
               <li className="flex items-center gap-2"><Check className="size-4 shrink-0 text-primary" /> Takes about 60 seconds</li>
             </ul>
           </div>
-          <GhlForm />
+          <LeadForm source="home_form" />
         </div>
       </section>
 

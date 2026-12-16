@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
-import { GhlForm } from '@/components/ghl-form'
+import { LeadForm } from '@/components/lead-form'
 import { CallLink } from '@/components/call-link'
 import { site } from '@/lib/site'
 
@@ -37,7 +37,7 @@ export default function ContactPage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pb-20 lg:px-10 lg:pb-28">
-        <GhlForm minHeight={760} />
+        <LeadForm source="contact_page" />
       </section>
 
       <SiteFooter />

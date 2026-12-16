@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { X } from 'lucide-react'
 import { site } from '@/lib/site'
 import { trackEvent } from '@/lib/analytics'
-import { GhlForm } from '@/components/ghl-form'
+import { LeadForm } from '@/components/lead-form'
 
 const summaryLabels: Record<string, string> = {
   goal: 'Goal',
@@ -115,26 +115,9 @@ export function BookingModal({
           )}
 
           <div className="mt-8">
-            {/* Quiz answers and the selected tradeline ride along as GHL
-                custom-field prefill params (bare query keys) so they are
-                saved on the contact record when the form submits. */}
-            <GhlForm
-              prefill={(() => {
-                const prefill: Record<string, string> = {}
-                if (answers) {
-                  prefill.quiz_goal = answers.goal ?? ''
-                  prefill.quiz_timeline = answers.timeline ?? ''
-                  prefill.quiz_budget = answers.budget ?? ''
-                }
-                if (tradeline) {
-                  prefill.tradeline_bank = tradeline.bank
-                  prefill.tradeline_limit = String(tradeline.limit)
-                  prefill.tradeline_age = tradeline.age
-                  prefill.tradeline_price = String(tradeline.price)
-                }
-                return Object.keys(prefill).length > 0 ? prefill : undefined
-              })()}
-            />
+            {/* Native form: quiz answers and the selected tradeline ride
+                along in the submission so they land on the contact record. */}
+            <LeadForm answers={answers} tradeline={tradeline} source={source} />
           </div>
         </div>
       </div>
