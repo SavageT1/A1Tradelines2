@@ -92,6 +92,13 @@ export default function RootLayout({
             never covers page content; the bar itself is md:hidden. */}
         <div aria-hidden="true" className="h-[calc(4rem+env(safe-area-inset-bottom))] md:hidden" />
         <MobileCtaBar />
+        {/* GoHighLevel AI chat widget (A1 Tradelines Assistant) */}
+        <Script
+          src="https://widgets.leadconnectorhq.com/loader.js"
+          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="6b2269c4fee7c4fc7f763877"
+          strategy="afterInteractive"
+        />
         {process.env.NODE_ENV === 'production' && <Analytics />}
         {process.env.NODE_ENV === 'production' && (
           <>
