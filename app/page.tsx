@@ -10,6 +10,7 @@ import { BookingModal } from '@/components/booking-modal'
 import { AssessmentQuiz } from '@/components/assessment-quiz'
 import { HomeInventoryPreview } from '@/components/home-inventory-preview'
 import { LeadForm } from '@/components/lead-form'
+import { TradelineSimulator } from '@/components/tradeline-simulator'
 
 const steps = [
   { number: '01', title: 'Browse available tradelines', body: 'Review card type, account age, credit limit, utilization, and pricing before you choose an option.' },
@@ -94,6 +95,17 @@ export default function Page() {
             </ul>
           </div>
           <LeadForm source="home_form" />
+        </div>
+      </section>
+
+      <section id="simulator" className="scroll-mt-24 border-b border-border bg-secondary/30">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
+          <p className="font-mono text-sm uppercase tracking-[0.22em] text-primary">Tradeline Wizard Score Simulator</p>
+          <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-[-0.05em] lg:text-5xl">See what a tradeline could do for your credit.</h2>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">Pick a real tradeline from live inventory and estimate the effect on your utilization and average account age. Free to try — no SSN, no credit pull, no phone call.</p>
+          <div className="mt-10">
+            <TradelineSimulator />
+          </div>
         </div>
       </section>
 
