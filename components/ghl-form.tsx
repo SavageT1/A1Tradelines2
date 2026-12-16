@@ -37,7 +37,7 @@ export function GhlForm({
         src={src}
         id={`inline-${FORM_ID}`}
         title="A1 Contact Form"
-        loading="lazy"
+        loading="eager"
         style={{ width: '100%', minHeight, border: 'none', borderRadius: 3 }}
         data-layout="{'id':'INLINE'}"
         data-trigger-type="alwaysShow"

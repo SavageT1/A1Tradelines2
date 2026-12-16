@@ -1,27 +1,20 @@
 'use client'
 
-import { useState } from 'react'
 import { ArrowUpRight, MessageSquareText, Phone } from 'lucide-react'
 import { site } from '@/lib/site'
 import { trackEvent } from '@/lib/analytics'
-import { AssessmentQuiz } from '@/components/assessment-quiz'
-import { BookingModal } from '@/components/booking-modal'
 
 const cellClass =
   'flex h-16 items-center justify-center gap-1.5 text-sm font-medium transition-colors'
 
 /**
  * Sticky mobile-only action bar: Call / Text / Check availability.
- * Hidden on md+ screens. The Check availability action runs the same
- * assessment-quiz -> booking-modal flow as the homepage hero.
+ * Hidden on md+ screens. Check availability jumps to the contact
+ * form section on the homepage (/#check-availability).
  * A matching spacer in the root layout keeps page content from
  * sitting underneath the fixed bar.
  */
 export function MobileCtaBar() {
-  const [assessmentOpen, setAssessmentOpen] = useState(false)
-  const [bookingOpen, setBookingOpen] = useState(false)
-  const [quizAnswers, setQuizAnswers] = useState<Record<string, string>>({})
-
   return (
     <>
       <nav
@@ -43,30 +36,14 @@ export function MobileCtaBar() {
           >
             <MessageSquareText className="size-5 text-primary" /> Text
           </a>
-          <button
-            onClick={() => setAssessmentOpen(true)}
+          <a
+            href="/#check-availability"
             className={`${cellClass} bg-primary text-primary-foreground hover:bg-primary/90`}
           >
             <span className="text-center leading-tight">Check availability</span> <ArrowUpRight className="size-4 shrink-0" />
-          </button>
+          </a>
         </div>
       </nav>
-
-      <AssessmentQuiz
-        open={assessmentOpen}
-        onClose={() => setAssessmentOpen(false)}
-        onComplete={(answers) => {
-          setQuizAnswers(answers)
-          setAssessmentOpen(false)
-          setBookingOpen(true)
-        }}
-      />
-      <BookingModal
-        open={bookingOpen}
-        onClose={() => setBookingOpen(false)}
-        answers={quizAnswers}
-        source="mobile_cta_bar"
-      />
     </>
   )
 }
