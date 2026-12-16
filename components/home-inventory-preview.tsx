@@ -77,14 +77,14 @@ export function HomeInventoryPreview() {
         <div className="rounded-2xl border border-border bg-background p-5 text-center shadow-sm">
           <p className="text-sm font-semibold tracking-tight">Live inventory is being refreshed</p>
           <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
-            Our tradeline feed updates in real time and is reloading right now. Request a free
-            consultation and a specialist will match you with the best available lines.
+            Our tradeline feed updates in real time and is reloading right now. Check availability
+            and we&rsquo;ll match you with the best available lines.
           </p>
           <button
             onClick={() => setBookingOpen(true)}
             className="mt-4 inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground"
           >
-            Request a free consultation <ArrowUpRight className="ml-1 size-4" />
+            Check availability <ArrowUpRight className="ml-1 size-4" />
           </button>
         </div>
         <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} source="home_inventory" />

@@ -238,7 +238,7 @@ export function LiveInventory() {
             onClick={() => setBookingOpen(true)}
             className="mt-5 inline-flex items-center rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
           >
-            Request a free consultation <ArrowUpRight className="ml-1 size-4" />
+            Check availability <ArrowUpRight className="ml-1 size-4" />
           </button>
         </div>
       ) : (
@@ -358,7 +358,7 @@ export function LiveInventory() {
                             onClick={() => setBookingOpen(true)}
                             className="inline-flex items-center rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
                           >
-                            Get my free analysis <ArrowUpRight className="ml-1 size-4" />
+                            Reserve my tradeline — no obligation <ArrowUpRight className="ml-1 size-4" />
                           </button>
                         </div>
                       </div>

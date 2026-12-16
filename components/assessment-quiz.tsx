@@ -15,7 +15,7 @@ const questions: Question[] = [
   {
     key: 'goal',
     label: 'What are you hoping to achieve?',
-    helper: 'This helps us tailor your free analysis.',
+    helper: 'This helps us match you to the right tradeline.',
     options: [
       'Boost my credit score',
       'Qualify for a mortgage or auto loan',
@@ -132,9 +132,9 @@ export function AssessmentQuiz({
               <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
                 <Check className="size-7 text-primary" />
               </div>
-              <h2 className="mt-5 text-balance text-2xl font-semibold tracking-[-0.03em]">Your free analysis is ready to begin</h2>
+              <h2 className="mt-5 text-balance text-2xl font-semibold tracking-[-0.03em]">Let&rsquo;s check availability</h2>
               <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-muted-foreground">
-                Based on your answers, one of our specialists will walk you through the tradelines that fit your goals — with no payment collected until you confirm your pick is the right fit.
+                Based on your answers, we&rsquo;ll match you to the tradelines that fit your goals — with no payment collected until you confirm your pick is the right fit.
               </p>
 
               <dl className="mx-auto mt-6 grid max-w-sm gap-2 text-left">
@@ -150,7 +150,7 @@ export function AssessmentQuiz({
                 onClick={finish}
                 className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
               >
-                Book my free consultation
+                Check availability
                 <ArrowRight className="ml-2 size-4" />
               </button>
             </div>
@@ -166,7 +166,7 @@ export function AssessmentQuiz({
           ) : (
             <span />
           )}
-          <p className="text-right font-mono text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">Free analysis — no SSN needed · No credit pull · Takes 60 seconds</p>
+          <p className="text-right font-mono text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">No SSN needed · No credit pull · Takes 60 seconds</p>
         </div>
       </div>
     </div>

@@ -11,8 +11,8 @@ const cellClass =
   'flex h-16 items-center justify-center gap-1.5 text-sm font-medium transition-colors'
 
 /**
- * Sticky mobile-only action bar: Call / Text / Free analysis.
- * Hidden on md+ screens. The Free analysis action runs the same
+ * Sticky mobile-only action bar: Call / Text / Check availability.
+ * Hidden on md+ screens. The Check availability action runs the same
  * assessment-quiz -> booking-modal flow as the homepage hero.
  * A matching spacer in the root layout keeps page content from
  * sitting underneath the fixed bar.
@@ -47,7 +47,7 @@ export function MobileCtaBar() {
             onClick={() => setAssessmentOpen(true)}
             className={`${cellClass} bg-primary text-primary-foreground hover:bg-primary/90`}
           >
-            Free analysis <ArrowUpRight className="size-4" />
+            <span className="text-center leading-tight">Check availability</span> <ArrowUpRight className="size-4 shrink-0" />
           </button>
         </div>
       </nav>

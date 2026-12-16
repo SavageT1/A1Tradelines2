@@ -8,7 +8,7 @@ import { site } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Booking confirmed — A1 Tradelines',
-  description: 'Your consultation request has been received. A specialist will reach out shortly.',
+  description: 'Your request has been received. We will be in touch shortly with your options and next steps.',
   // Thank-you page: reachable only as a post-submit redirect, not indexed.
   robots: { index: false, follow: false },
 }
@@ -21,14 +21,14 @@ export default function BookingConfirmedPage() {
       <section className="mx-auto max-w-3xl px-6 py-24 text-center lg:py-32">
         <CheckCircle2 className="mx-auto size-14 text-primary" aria-hidden />
         <p className="mt-6 font-mono text-sm uppercase tracking-[0.22em] text-primary">
-          Request received
+          Check availability
         </p>
         <h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
-          You&rsquo;re booked in.
+          Request received.
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-7 text-muted-foreground">
-          Thanks for reaching out — one of our specialists will review your request and contact
-          you shortly to confirm your free consultation.
+          Thanks for reaching out — we&rsquo;ll review availability and be in touch shortly with your
+          options and next steps. No phone call required.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <CallLink

@@ -17,7 +17,7 @@ function formatPrice(n: number) {
 }
 
 // Live pricing — every row is a real tradeline from the A1 inventory feed.
-// "Reserve" opens the free-consultation booking flow: no payment is collected
+// "Reserve" opens the check-availability booking flow: no payment is collected
 // until a specialist confirms the pick.
 export default function PricingPage() {
   const { data } = useSWR<{ tradelines: Tradeline[] }>('/api/inventory', fetcher)
