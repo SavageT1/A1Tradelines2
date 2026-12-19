@@ -165,7 +165,7 @@ body, .font-sans, .font-mono { font-family: var(--studio-font); }
 ::selection { background: var(--mint); color: #121619; }
 :focus-visible { outline: 3px solid #14765f; outline-offset: 3px; }
 h1,h2,h3 { text-wrap: balance; }
-h1 { font-weight: 700; letter-spacing: -.064em; line-height: 1.03; }
+h1 { font-weight: 700; letter-spacing: -.05em; line-height: 1.03; }
 h1 .text-primary, h2 .text-primary {
   color: inherit;
   background: linear-gradient(transparent 75%,var(--mint) 75%,var(--mint) 95%,transparent 95%);
@@ -191,7 +191,7 @@ a.rounded-full,button.rounded-full { line-height: 1.35; }
 #top { background: radial-gradient(ellipse 32% 48% at 72% 45%,#aff6da8a,transparent); }
 #top > div { padding-block: clamp(3rem,5.3vw,5rem) 2rem; }
 #top .hero-content { position: relative; max-width: none; }
-#top h1 { font-size: clamp(3rem, 6.5vw, 5.8rem); line-height: 1; letter-spacing: -.067em; }
+#top h1 { font-size: clamp(3rem, 6.5vw, 5.8rem); line-height: 1; letter-spacing: -.05em; }
 #top .hero-content > p.text-lg { max-width: 29rem; font-size: 1.18rem; line-height: 1.5; margin-top: 1.5rem; }
 #top .hero-content > p:last-child { font-size: .69rem; letter-spacing: .085em; }
 #top .hero-content a { padding: .86rem 1.2rem; font-size: .97rem; }
@@ -253,7 +253,7 @@ ul.divide-y > li.bg-card > button:hover { background: #edf9f5; }
 div.overflow-hidden.rounded-xl.border:has(ul.divide-y) { border-radius: 1.3rem; background: #fff; }
 div.overflow-hidden.rounded-xl.border:has(ul.divide-y) > div:first-child { background: #e6eeed; color: #343d43; }
 select,dd,ul.divide-y, .grid .text-base { font-variant-numeric: tabular-nums; }
-.score-meter { background: #ffffffef; border-color: var(--border); border-radius: 1.1rem; pointer-events: none; }
+.score-meter { left: 1.5rem; right: auto; background: #ffffffef; border-color: var(--border); border-radius: 1.1rem; pointer-events: none; }
 .score-meter .bg-primary { background: #1e8769; }
 .marquee-card--dark, .marquee-card--primary { background: linear-gradient(140deg,#494c54,#101115 62%,#30333b); }
 .marquee-card--ivory,.marquee-card--sage { background: linear-gradient(130deg,#344451,#152e37); }
@@ -264,7 +264,7 @@ footer#contact { background: #edf0f3; }
   #top .hero-content a { font-size: .875rem; padding: .78rem 1rem; }
   #top .hero-content > p.text-lg { font-size: 1.065rem; }
   input:not([type="checkbox"]),select,textarea { font-size: 1rem; }
-  .score-meter { width: min(15rem,70vw); right: auto; left: 1rem; padding: .72rem; }
+  .score-meter { width: min(14rem,70vw); right: auto; left: 1rem; padding: .72rem; }
   .score-meter > div:first-child { gap: .5rem; }
   .score-meter .font-mono { font-size: .64rem; }
   header img[src="/logo.svg"] { height: 2.8rem; }
@@ -272,4 +272,26 @@ footer#contact { background: #edf0f3; }
 }
 @media (prefers-reduced-motion: reduce) {
   #top .hero-content::before, #top .hero-content::after { animation: none; }
+}
+
+/* Reserve space for the existing chat launcher without moving the form links. */
+@media (max-width: 767px) {
+  nav[aria-label="Quick contact actions"] > div {
+    padding-right: 5.25rem;
+    grid-template-columns: 1fr 1fr 1.58fr;
+  }
+  nav[aria-label="Quick contact actions"] a {
+    font-size: .82rem;
+    padding-inline: .25rem;
+    gap: .28rem;
+    min-width: 0;
+  }
+  nav[aria-label="Quick contact actions"] a svg { width: 1rem; }
+  nav[aria-label="Quick contact actions"] a:last-child { border-radius: .8rem; margin-block: .25rem; height: 3.5rem; }
+  .score-meter { bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 359px) {
+  nav[aria-label="Quick contact actions"] a { font-size: .75rem; }
+  nav[aria-label="Quick contact actions"] a:not(:last-child) { flex-direction: column; }
+  nav[aria-label="Quick contact actions"] a:last-child { padding: 0; gap: 0; }
 }
