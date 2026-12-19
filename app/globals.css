@@ -141,3 +141,135 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
+
+/* Studio mint finish. All site content, data sources and controls stay in their original components. */
+:root {
+  --background: #f7f8fa;
+  --foreground: #15161a;
+  --card: #fff;
+  --card-foreground: #15161a;
+  --primary: #1b2226;
+  --primary-foreground: #fff;
+  --secondary: #e1eae8;
+  --secondary-foreground: #161b1c;
+  --muted: #e9eef1;
+  --muted-foreground: #515964;
+  --border: #d7dce1;
+  --input: #c9cfd5;
+  --ring: #14765f;
+  --mint: #aff6da;
+  --radius: .85rem;
+  --studio-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+body, .font-sans, .font-mono { font-family: var(--studio-font); }
+::selection { background: var(--mint); color: #121619; }
+:focus-visible { outline: 3px solid #14765f; outline-offset: 3px; }
+h1,h2,h3 { text-wrap: balance; }
+h1 { font-weight: 700; letter-spacing: -.064em; line-height: 1.03; }
+h1 .text-primary, h2 .text-primary {
+  color: inherit;
+  background: linear-gradient(transparent 75%,var(--mint) 75%,var(--mint) 95%,transparent 95%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+p.font-mono.uppercase { font-size: .75rem; font-weight: 650; letter-spacing: .13em; line-height: 1.6; }
+header.sticky { background-color: rgb(247 248 250 / 95%); }
+header img[src="/logo.svg"] { height: 3.5rem; }
+header nav[aria-label="Main navigation"] { font-size: .93rem; gap: clamp(.8rem, 1.75vw, 1.8rem); }
+header nav .shadow-lg { border-radius: 1.05rem; }
+header nav a:hover { text-decoration: underline; text-underline-offset: .28rem; }
+nav[aria-label="Mobile navigation"] { max-height: 72dvh; overflow: auto; }
+a.bg-primary, button.bg-primary {
+  background-image: linear-gradient(#393b42,#16171b);
+  color: white;
+  box-shadow: 0 4px 12px #15161a22;
+  font-weight: 600;
+}
+a.bg-primary:hover,button.bg-primary:hover { background-image: linear-gradient(#27292f,#0b0c0f); }
+a.bg-primary svg,button.bg-primary svg { color: #dce3e4; }
+a.rounded-full,button.rounded-full { line-height: 1.35; }
+#top { background: radial-gradient(ellipse 32% 48% at 72% 45%,#aff6da8a,transparent); }
+#top > div { padding-block: clamp(3rem,5.3vw,5rem) 2rem; }
+#top .hero-content { position: relative; max-width: none; }
+#top h1 { font-size: clamp(3rem, 6.5vw, 5.8rem); line-height: 1; letter-spacing: -.067em; }
+#top .hero-content > p.text-lg { max-width: 29rem; font-size: 1.18rem; line-height: 1.5; margin-top: 1.5rem; }
+#top .hero-content > p:last-child { font-size: .69rem; letter-spacing: .085em; }
+#top .hero-content a { padding: .86rem 1.2rem; font-size: .97rem; }
+#top .hero-content a[href="/inventory"] { border-width: 1px; background: #fff; }
+#top .hero-content a[href="/inventory"]:hover { background: #e2faef; }
+#top .hero-content + div { margin-top: 3rem; }
+#top .hero-content + div svg, #check-availability li svg { color: #10725a; }
+@keyframes studio-lift { 50% { translate: 0 -9px; } }
+#top .hero-content::before, #top .hero-content::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: min(37%, 27rem);
+  right: 5%;
+  top: 49%;
+  aspect-ratio: 480/302;
+  border-radius: 6% / 9.5%;
+  box-shadow: inset 0 1px 2px #ffffffb0,0 22px 44px #10282a30;
+  background: linear-gradient(125deg,#fff 2%,var(--mint) 47%,#539984 93%);
+  transform: perspective(1000px) translate(6%,-66%) rotateY(-12deg) rotate(13deg);
+  animation: studio-lift 7s ease-in-out infinite;
+}
+#top .hero-content::after {
+  background: #191b1e url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22302%22%20viewBox%3D%220%200%20480%20302%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22body%22%20x2%3D%221%22%20y2%3D%22.85%22%3E%3Cstop%20stop-color%3D%22%23525861%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23101115%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2330333b%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22foil%22%20x2%3D%22.9%22%20y2%3D%22.35%22%3E%3Cstop%20stop-color%3D%22%23939ca6%22%2F%3E%3Cstop%20offset%3D%22.36%22%20stop-color%3D%22%23f3fffd%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a1e3cd%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22480%22%20height%3D%22302%22%20fill%3D%22url(%23body)%22%2F%3E%3Cg%20stroke%3D%22%23aff6da%22%20fill%3D%22none%22%20stroke-width%3D%221%22%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22160%22%20ry%3D%22191%22%20opacity%3D%220.34%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22169%22%20ry%3D%22200%22%20opacity%3D%220.326%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22178%22%20ry%3D%22209%22%20opacity%3D%220.312%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22187%22%20ry%3D%22218%22%20opacity%3D%220.29800000000000004%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22196%22%20ry%3D%22227%22%20opacity%3D%220.28400000000000003%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22205%22%20ry%3D%22236%22%20opacity%3D%220.27%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22214%22%20ry%3D%22245%22%20opacity%3D%220.256%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22223%22%20ry%3D%22254%22%20opacity%3D%220.24200000000000002%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22232%22%20ry%3D%22263%22%20opacity%3D%220.22800000000000004%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22241%22%20ry%3D%22272%22%20opacity%3D%220.21400000000000002%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22250%22%20ry%3D%22281%22%20opacity%3D%220.2%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22259%22%20ry%3D%22290%22%20opacity%3D%220.18600000000000003%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22268%22%20ry%3D%22299%22%20opacity%3D%220.17200000000000001%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22277%22%20ry%3D%22308%22%20opacity%3D%220.15800000000000003%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22286%22%20ry%3D%22317%22%20opacity%3D%220.14400000000000002%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22295%22%20ry%3D%22326%22%20opacity%3D%220.13000000000000003%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22304%22%20ry%3D%22335%22%20opacity%3D%220.11600000000000002%22%2F%3E%3Cellipse%20cx%3D%22495%22%20cy%3D%22123%22%20rx%3D%22313%22%20ry%3D%22344%22%20opacity%3D%220.10200000000000001%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22url(%23foil)%22%20transform%3D%22translate(33%2030)%20scale(.74)%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%2071L32%205H51L81%2071H62L56%2056H26L20%2071ZM32%2043H51L41%2020Z%22%2F%3E%3Cpath%20d%3D%22M62%2027L85%2013H96V71H79V34L62%2042Z%22%2F%3E%3Cpath%20fill%3D%22%2322252c%22%20d%3D%22M14%2057Q42%2039%2082%2038L82%2050Q39%2048%2014%2057%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2236%22%20y%3D%22124%22%20width%3D%2258%22%20height%3D%2243%22%20rx%3D%228%22%20fill%3D%22url(%23foil)%22%2F%3E%3Cpath%20stroke%3D%22%23556162%22%20stroke-width%3D%221.2%22%20fill%3D%22none%22%20d%3D%22M36%20137h15l6-5v-8m0%208h15v-8m0%208%207%205h15m-58%209h15v-9m0%209v9H36m15%200%206%205v7m0-7h15v7m0-7%207-5h15m-15%200v-18m0%209h15%22%2F%3E%3Cg%20fill%3D%22url(%23foil)%22%3E%3Cg%20transform%3D%22translate(0%200)%22%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(80%200)%22%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(160%200)%22%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(240%200)%22%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%22225%22%20r%3D%223.9%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Ctext%20x%3D%2236%22%20y%3D%22267%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d8ebe5%22%3EA1%20TRADELINES%3C%2Ftext%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d0f8e9%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M414%2040q6%209%200%2018m7-23q10%2014%200%2028m7-33q14%2019%200%2038m7-43q18%2024%200%2048%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/cover;
+  transform: perspective(1000px) translate(0,-41%) rotateY(-14deg) rotate(-9deg);
+  animation-delay: -3s;
+}
+@media (min-width: 960px) {
+  #top .hero-content { padding-right: 49%; min-height: 26rem; }
+}
+@media (max-width: 959px) {
+  #top { background: radial-gradient(ellipse 56% 25% at 50% 65%,#aff6da88,transparent); }
+  #top .hero-content { padding-bottom: min(77vw,24rem); }
+  #top .hero-content::before, #top .hero-content::after {
+    top: auto; bottom: min(33vw,10rem);
+    width: min(74%,21rem); right: auto; left: 50%;
+    transform: translate(-46%,32%) rotate(13deg);
+  }
+  #top .hero-content::after { transform: translate(-54%,54%) rotate(-9deg); }
+  #top .hero-content + div { margin-top: 1rem; }
+  #top h1 { font-size: clamp(2.65rem,11.6vw,4.6rem); max-width: 12em; }
+}
+#check-availability { background: #eef0f3; }
+form, .bg-card.rounded-2xl, .reveal-grid > article, div.overflow-hidden.border.bg-background {
+  border-radius: 1.4rem;
+  box-shadow: 0 8px 28px #10182008;
+}
+#check-availability form { background: white; padding: clamp(1.1rem,3vw,2.15rem); border: 1px solid var(--border); }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { border-radius: .8rem; }
+input[type="checkbox"],input[type="radio"] { accent-color: #1b4340; }
+#simulator { background: #16171b; color: #fff; }
+#simulator > div > p.font-mono { color: var(--mint); }
+#simulator > div > p.text-muted-foreground { color: #ced2dc; }
+#simulator > div > div { color: var(--foreground); }
+#inventory { background: #edf1f1; }
+#inventory iframe { background: white; }
+ul.divide-y > li.bg-card > button[aria-expanded="true"] { background: #dff9ef; box-shadow: inset 4px 0 0 #258367; }
+ul.divide-y > li.bg-card > button:hover { background: #edf9f5; }
+div.overflow-hidden.rounded-xl.border:has(ul.divide-y) { border-radius: 1.3rem; background: #fff; }
+div.overflow-hidden.rounded-xl.border:has(ul.divide-y) > div:first-child { background: #e6eeed; color: #343d43; }
+select,dd,ul.divide-y, .grid .text-base { font-variant-numeric: tabular-nums; }
+.score-meter { background: #ffffffef; border-color: var(--border); border-radius: 1.1rem; pointer-events: none; }
+.score-meter .bg-primary { background: #1e8769; }
+.marquee-card--dark, .marquee-card--primary { background: linear-gradient(140deg,#494c54,#101115 62%,#30333b); }
+.marquee-card--ivory,.marquee-card--sage { background: linear-gradient(130deg,#344451,#152e37); }
+.marquee-card--forest { background: linear-gradient(130deg,#236351,#0b3027); }
+footer#contact { background: #edf0f3; }
+@media (max-width: 639px) {
+  #top > div { padding-top: 2.25rem; }
+  #top .hero-content a { font-size: .875rem; padding: .78rem 1rem; }
+  #top .hero-content > p.text-lg { font-size: 1.065rem; }
+  input:not([type="checkbox"]),select,textarea { font-size: 1rem; }
+  .score-meter { width: min(15rem,70vw); right: auto; left: 1rem; padding: .72rem; }
+  .score-meter > div:first-child { gap: .5rem; }
+  .score-meter .font-mono { font-size: .64rem; }
+  header img[src="/logo.svg"] { height: 2.8rem; }
+  h1 { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #top .hero-content::before, #top .hero-content::after { animation: none; }
+}
