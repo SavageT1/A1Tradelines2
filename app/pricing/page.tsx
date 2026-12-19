@@ -36,7 +36,7 @@ export default function PricingPage() {
             Clear <span className="text-primary">prices.</span> No surprises.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-7 text-muted-foreground">
-            Every tradeline is priced by its age, credit limit, and reporting. What you see is what you pay, and it is backed by our posting guarantee: reassignment or refund per the purchase agreement. Prices below are live — they update as inventory changes.
+            Every tradeline is priced by its age, credit limit, and reporting. What you see is what you pay, and it is backed by our two-bureau posting protection. Prices below are live — they update as inventory changes.
           </p>
         </div>
       </section>
@@ -95,6 +95,6 @@ export default function PricingPage() {
 const faqs = [
   { question: 'Why do prices differ between tradelines?', answer: 'Price reflects account age, credit limit, and demand. Older tradelines with higher limits generally cost more.' },
   { question: 'Are there any hidden fees?', answer: 'No. The price you see for each tradeline is the price you pay. Any add-ons are always shown before you confirm.' },
-  { question: 'What does the guarantee cover?', answer: 'If your purchased tradeline does not post to your credit report, you receive a full refund under the terms of your purchase agreement.' },
+  { question: 'What does posting protection cover?', answer: 'If your tradeline appears on fewer than two of your three credit reports by the end of the listed reporting window, we will refund the full price you paid for that tradeline. If it appears on any two or all three reports from Experian, Equifax and TransUnion, no refund is due under posting protection.' },
   { question: 'When do I pay?', answer: 'Never up front. You reserve a tradeline for free, a specialist confirms it fits your goals, and only then is payment collected.' },
 ]

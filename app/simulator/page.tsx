@@ -95,8 +95,7 @@ export default function SimulatorPage() {
           <p className="mt-8 max-w-3xl text-xs leading-5 text-muted-foreground">
             Average age is estimated using the age of your oldest account as the baseline — your true
             average may differ. This simulator is for educational purposes only and is not financial
-            advice. A1 Tradelines does not guarantee any score change. If your tradeline does not
-            post, you are covered by reassignment or refund under your purchase agreement.
+            advice. A1 Tradelines does not guarantee any score change. If your tradeline appears on fewer than two of your three credit reports by the end of the listed reporting window, we will refund the full price you paid for that tradeline. If it appears on any two or all three reports from Experian, Equifax and TransUnion, no refund is due under posting protection.
           </p>
         </div>
       </section>
@@ -108,7 +107,7 @@ export default function SimulatorPage() {
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
             Reserving costs nothing. A specialist confirms availability and fit first — payment only
-            happens after you confirm your pick, through secure escrow.
+            happens after you confirm your pick.
           </p>
           <div className="mt-8">
             <ContactCtas

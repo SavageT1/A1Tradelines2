@@ -5,7 +5,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
     slug: 'tradelines',
     metaTitle: 'Buy Tradelines Online — Seasoned Authorized-User Tradelines',
     metaDescription:
-      'Buy seasoned tradelines from A1 Tradelines. Compare account age, credit limit, utilization, and reporting dates shown on every listing, with our posting guarantee: reassignment or refund per the purchase agreement.',
+      'Buy seasoned tradelines from A1 Tradelines. Compare account age, credit limit, utilization, and reporting dates shown on every listing, with our two-bureau posting protection.',
     eyebrow: 'Buy tradelines',
     title: 'Buy tradelines',
     highlight: 'the transparent way.',
@@ -21,19 +21,19 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
       'Age, credit limit, and utilization on every listing',
       'reporting dates shown on every listing',
       'Clear posting-window expectations',
-      'Posting guarantee: reassignment or refund',
+      'Posting protection: full refund if fewer than two bureaus report your tradeline',
     ],
     faqs: [
       { question: 'Is buying a tradeline legal?', answer: 'Being added as an authorized user is a common, legal banking practice. A1 Tradelines does not offer credit repair, and we never encourage misrepresenting your identity on any application.' },
       { question: 'Will a tradeline guarantee a higher score?', answer: 'No. Scores depend on your full credit profile. We do not promise a specific increase, and we are transparent about that up front.' },
-      { question: 'What if the tradeline does not post?', answer: 'If your purchased tradeline does not post to your credit report, you are covered by reassignment or refund under the terms of your purchase agreement.' },
+      { question: 'What if only one bureau reports my tradeline?', answer: 'If your tradeline appears on fewer than two of your three credit reports by the end of the listed reporting window, we will refund the full price you paid for that tradeline. If it appears on any two or all three reports from Experian, Equifax and TransUnion, no refund is due under posting protection.' },
     ],
   },
   'authorized-user-tradelines': {
     slug: 'authorized-user-tradelines',
     metaTitle: 'Authorized User Tradelines — How They Work & What to Buy',
     metaDescription:
-      'Learn how authorized user tradelines work and buy seasoned tradelines from A1 Tradelines. Transparent details, reporting dates shown on every listing, and our posting guarantee: reassignment or refund per the purchase agreement.',
+      'Learn how authorized user tradelines work and buy seasoned tradelines from A1 Tradelines. Transparent details, reporting dates shown on every listing, and our two-bureau posting protection.',
     eyebrow: 'Authorized user tradelines',
     title: 'Authorized user tradelines,',
     highlight: 'explained.',
@@ -54,7 +54,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
       'You never receive or use the physical card',
       'Age and limit clearly listed on each tradeline',
       'reporting dates shown on every listing available',
-      'Posting guarantee: reassignment or refund',
+      'Posting protection: full refund if fewer than two bureaus report your tradeline',
     ],
     faqs: [
       { question: 'Do I get to use the credit card?', answer: 'No. You are added as an authorized user for reporting purposes only. You never receive the card, see the number, or spend on the account.' },
@@ -71,7 +71,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
     slug: 'best-tradelines-for-credit-utilization',
     metaTitle: 'Best Tradelines for Credit Utilization — Lower Your Ratio the Smart Way',
     metaDescription:
-      'Looking for tradelines to help credit utilization? Learn how high-limit, low-utilization authorized-user tradelines work, what to compare, and shop transparent listings with our posting guarantee: reassignment or refund per the purchase agreement.',
+      'Looking for tradelines to help credit utilization? Learn how high-limit, low-utilization authorized-user tradelines work, what to compare, and shop transparent listings with our two-bureau posting protection.',
     eyebrow: 'Tradelines for utilization',
     title: 'The best tradelines',
     highlight: 'for credit utilization.',
@@ -92,7 +92,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
       'Limit and utilization shown on every listing',
       'Filter and compare side by side',
       'reporting dates shown on every listing',
-      'Posting guarantee: reassignment or refund',
+      'Posting protection: full refund if fewer than two bureaus report your tradeline',
     ],
     faqs: [
       { question: 'What is a good credit utilization ratio?', answer: 'Under 30% overall is a common guideline, and under 10% is generally considered strong. Lower is usually better, as long as the accounts stay open and in good standing.' },
@@ -109,7 +109,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
     slug: 'buy-tradelines',
     metaTitle: 'Buy Tradelines Online — How to Buy Seasoned Tradelines | A1 Tradelines',
     metaDescription:
-      'How to buy tradelines online the safe way: what to compare, how pricing works, and what happens after you buy. Seasoned authorized-user tradelines with our posting guarantee: reassignment or refund per the purchase agreement.',
+      'How to buy tradelines online the safe way: what to compare, how pricing works, and what happens after you buy. Seasoned authorized-user tradelines with our two-bureau posting protection.',
     eyebrow: 'Buy tradelines',
     title: 'How to buy tradelines',
     highlight: 'the right way.',
@@ -119,7 +119,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
       { heading: 'How buying works, step by step', body: 'Browse the inventory and compare tradelines by age, credit limit, utilization, and reporting bureaus. Reserve the one that fits your goal for free \u2014 no payment yet. A specialist then confirms the tradeline is available and walks you through the details, and only then is payment collected.' },
       { heading: 'What to compare before you buy', body: 'Age, credit limit, utilization, payment history, reporting bureaus, and the expected posting window. Every A1 listing shows all of these up front. If a seller hides any of them until after you pay, that is a red flag \u2014 walk away.' },
       { heading: 'Understanding pricing', body: 'Older tradelines with higher limits and lower utilization generally cost more, because they carry more weight. Every price is listed clearly \u2014 no mystery fees, no upsells sprung on you later. The price you see is the price.' },
-      { heading: 'Our posting guarantee', body: 'If your purchased tradeline does not post to your credit report, you are covered by reassignment or refund under the terms of your purchase agreement. We put that in writing because it is the only fair way to sell this product.' },
+      { heading: 'Our posting protection', body: 'If your tradeline appears on fewer than two of your three credit reports by the end of the listed reporting window, we will refund the full price you paid for that tradeline. If it appears on any two or all three reports from Experian, Equifax and TransUnion, no refund is due under posting protection.' },
       { heading: 'What happens after you buy', body: 'You are added as an authorized user and the tradeline posts on the account\u2019s normal reporting cycle \u2014 usually within one to two statement cycles. We tell you the expected window for your specific tradeline before you pay, so there are no surprises.' },
       { heading: 'Buying safely anywhere', body: 'Never pay a seller who will not show account details first. Never trust promises of a specific score increase. And never misrepresent anything on a loan application \u2014 tradelines are a legal authorized-user practice, not a shortcut around honest applications.' },
     ],
@@ -128,7 +128,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
       'Age, limit, utilization on every listing',
       'Clear pricing with no hidden fees',
       'Expected posting window shared up front',
-      'Posting guarantee: reassignment or refund',
+      'Posting protection: full refund if fewer than two bureaus report your tradeline',
     ],
     faqs: [
       { question: 'Do I have to pay before I know the details?', answer: 'No. You reserve for free, a specialist confirms the tradeline\u2019s details and availability with you, and payment is only collected after that.' },
@@ -143,7 +143,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
     slug: 'seasoned-tradelines',
     metaTitle: 'Seasoned Tradelines — What Seasoning Means & How to Verify It | A1 Tradelines',
     metaDescription:
-      'What does \u201cseasoned\u201d mean for tradelines? Learn how seasoning works, why account age matters, and how to verify claims \u2014 plus seasoned tradelines with our posting guarantee: reassignment or refund per the purchase agreement.',
+      'What does \u201cseasoned\u201d mean for tradelines? Learn how seasoning works, why account age matters, and how to verify claims \u2014 plus seasoned tradelines with our two-bureau posting protection.',
     eyebrow: 'Seasoned tradelines',
     title: 'Seasoned tradelines,',
     highlight: 'fully explained.',
@@ -162,7 +162,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
       'Tradelines seasoned several to 15+ years',
       'Limit and utilization shown alongside age',
       'Compare seasoned options side by side',
-      'Posting guarantee: reassignment or refund',
+      'Posting protection: full refund if fewer than two bureaus report your tradeline',
     ],
     faqs: [
       { question: 'What counts as a seasoned tradeline?', answer: 'Generally an account with several or more years of history. We list the exact age of each tradeline so there is no guesswork.' },
@@ -177,7 +177,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
     slug: 'aged-tradelines',
     metaTitle: 'Aged Tradelines for Sale — Seasoned High-Limit Tradelines',
     metaDescription:
-      'Shop aged and seasoned tradelines from A1 Tradelines. Older tradelines with high limits and low utilization, reporting dates shown on every listing, and our posting guarantee: reassignment or refund per the purchase agreement.',
+      'Shop aged and seasoned tradelines from A1 Tradelines. Older tradelines with high limits and low utilization, reporting dates shown on every listing, and our two-bureau posting protection.',
     eyebrow: 'Aged tradelines',
     title: 'Aged, seasoned tradelines',
     highlight: 'you can compare.',
@@ -193,7 +193,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
       'High-limit, low-utilization options',
       'Clear age and limit on every listing',
       'reporting dates shown on every listing',
-      'Posting guarantee: reassignment or refund',
+      'Posting protection: full refund if fewer than two bureaus report your tradeline',
     ],
     faqs: [
       { question: 'What counts as an aged tradeline?', answer: 'Generally a tradeline with several or more years of history. We list the exact age of each tradeline so there is no guesswork.' },
@@ -205,7 +205,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
     slug: 'tradelines-for-mortgage',
     metaTitle: 'Tradelines for a Mortgage — Prepare Your Credit Profile',
     metaDescription:
-      'Considering tradelines before a mortgage application? A1 Tradelines explains realistic expectations and offers seasoned tradelines backed by our posting guarantee: reassignment or refund per the purchase agreement.',
+      'Considering tradelines before a mortgage application? A1 Tradelines explains realistic expectations and offers seasoned tradelines backed by our two-bureau posting protection.',
     eyebrow: 'Tradelines for a mortgage',
     title: 'Preparing for a mortgage',
     highlight: 'with clear expectations.',
@@ -221,7 +221,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
       'Clear posting windows so you can plan timing',
       'reporting dates shown on every listing',
       'Honest guidance, no overpromises',
-      'Posting guarantee: reassignment or refund',
+      'Posting protection: full refund if fewer than two bureaus report your tradeline',
     ],
     faqs: [
       { question: 'Will a tradeline get me approved for a mortgage?', answer: 'No one can promise that. Approval depends on your full financial picture. A tradeline is one part of a profile, not a guarantee.' },
@@ -233,7 +233,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
     slug: 'tradelines-for-auto-loans',
     metaTitle: 'Tradelines for Auto Loans — What to Know Before You Buy',
     metaDescription:
-      'A transparent guide to tradelines before an auto loan, plus seasoned tradelines from A1 Tradelines with reporting dates shown on every listing backed by our posting guarantee: reassignment or refund per the purchase agreement.',
+      'A transparent guide to tradelines before an auto loan, plus seasoned tradelines from A1 Tradelines with reporting dates shown on every listing backed by our two-bureau posting protection.',
     eyebrow: 'Tradelines for auto loans',
     title: 'Getting ready for an auto loan',
     highlight: 'the honest way.',
@@ -249,7 +249,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
       'Posting windows to help you plan around shopping',
       'reporting dates shown on every listing',
       'No pressure and no inflated promises',
-      'Posting guarantee: reassignment or refund',
+      'Posting protection: full refund if fewer than two bureaus report your tradeline',
     ],
     faqs: [
       { question: 'Can a tradeline lower my auto loan rate?', answer: 'We cannot promise that. Rates depend on the lender, your income, and your overall profile. A tradeline is only one factor.' },
@@ -277,7 +277,7 @@ export const serviceContent: Record<string, ServiceContent & { metaTitle: string
       'Expected posting windows on every listing',
       'Honest limits, no score promises',
       'reporting dates shown on every listing',
-      'Posting guarantee: reassignment or refund',
+      'Posting protection: full refund if fewer than two bureaus report your tradeline',
     ],
     faqs: [
       { question: 'How fast does a tradeline show up?', answer: 'Usually within one to two weeks, tied to the tradeline\u2019s statement date. Each listing shows the expected window.' },
