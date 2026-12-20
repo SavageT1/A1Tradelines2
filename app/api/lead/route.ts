@@ -23,6 +23,11 @@ const FIELDS = [
   'tradeline_age',
   'tradeline_price',
   'page_url',
+  'landing_path',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
 ] as const
 
 export async function POST(request: Request) {
