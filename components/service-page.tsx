@@ -7,6 +7,7 @@ import { ContactCtas } from '@/components/contact-ctas'
 import { EducationBridgeCta } from '@/components/education-bridge-cta'
 import { HighlightTradelines } from '@/components/highlight-tradelines'
 import { FeaturedTradelines } from '@/components/featured-tradelines'
+import { OrderCtaSection } from '@/components/order-cta-section'
 import { site } from '@/lib/site'
 
 export type ServiceContent = {
@@ -20,7 +21,10 @@ export type ServiceContent = {
   faqs: { question: string; answer: string }[]
 }
 
+const ORDER_FORM_SLUGS = ['aged-tradelines', 'tradelines']
+
 export function ServicePage({ content }: { content: ServiceContent }) {
+  const showOrderForm = ORDER_FORM_SLUGS.includes(content.slug)
   return (
     <>
       <JsonLd data={faqSchema(content.faqs)} />
@@ -38,9 +42,15 @@ export function ServicePage({ content }: { content: ServiceContent }) {
               <ContactCtas
                 source={content.slug}
                 primary={
-                  <Link href="/inventory" className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-                    View available tradelines <ArrowUpRight className="ml-2 size-4" />
-                  </Link>
+                  showOrderForm ? (
+                    <Link href="#order" className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+                      Order your tradeline <ArrowUpRight className="ml-2 size-4" />
+                    </Link>
+                  ) : (
+                    <Link href="/inventory" className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+                      View available tradelines <ArrowUpRight className="ml-2 size-4" />
+                    </Link>
+                  )
                 }
               />
             </div>
@@ -74,6 +84,8 @@ export function ServicePage({ content }: { content: ServiceContent }) {
         </section>
 
         <FeaturedTradelines />
+
+        {showOrderForm && <OrderCtaSection source={`${content.slug}_page`} />}
 
         <section className="border-t border-border bg-secondary/30">
           <div className="mx-auto max-w-3xl px-6 py-16 lg:px-10 lg:py-24">

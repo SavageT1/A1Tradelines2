@@ -40,7 +40,7 @@ export function MobileCtaBar() {
             href="/#check-availability"
             className={`${cellClass} bg-primary text-primary-foreground hover:bg-primary/90`}
           >
-            <span className="text-center leading-tight">Check availability</span> <ArrowUpRight className="size-4 shrink-0" />
+            <span className="text-center leading-tight">Order now</span> <ArrowUpRight className="size-4 shrink-0" />
           </a>
         </div>
       </nav>
