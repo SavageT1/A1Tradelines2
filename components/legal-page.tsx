@@ -30,7 +30,7 @@ export function LegalPage({ content }: { content: LegalContent }) {
         </div>
 
         <p className="mt-12 border-t border-border pt-6 text-xs leading-6 text-muted-foreground">
-          This page is provided for general information and is not legal advice. Please have your own attorney review these terms before publishing them on your live site.
+          This page is provided for general information and is not legal advice.
         </p>
       </section>
       <SiteFooter />

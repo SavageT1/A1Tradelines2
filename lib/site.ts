@@ -4,7 +4,7 @@ export const site = {
   domain: 'https://a1tradelines.com',
   url: 'https://a1tradelines.com',
   description:
-    'A1 Tradelines is a transparent marketplace to buy seasoned authorized-user tradelines. Compare account age, credit limit, utilization, and bureau reporting, then buy with our posting guarantee: reassignment or refund per the purchase agreement.',
+    'A1 Tradelines is a transparent marketplace to buy seasoned authorized-user tradelines. Compare account age, credit limit, utilization, and bureau reporting, then buy with our two-bureau posting protection.',
   phone: '908-767-5309',
   phoneHref: 'tel:9087675309',
   smsHref: 'sms:+19087675309',
@@ -12,7 +12,7 @@ export const site = {
   emailHref: 'mailto:info@a1tradelines.com',
   city: 'Newark',
   state: 'NJ',
-  guarantee: 'If your tradeline does not post, you are covered by reassignment or refund under your purchase agreement.',
+  guarantee: 'If your tradeline appears on fewer than two of your three credit reports by the end of the listed reporting window, we will refund the full price you paid for that tradeline. If it appears on any two or all three reports from Experian, Equifax and TransUnion, no refund is due under posting protection.',
   bookingToken: 'eXgzNXRrM1gyVXN3ZTBkMWo0U2xidz09',
   bookingUrl: 'https://app.tradelinescore.com/authorized-user-tradeline/eXgzNXRrM1gyVXN3ZTBkMWo0U2xidz09',
   gaId: 'G-K40NB8YLX6', // GA4 property already collecting on the live site
