@@ -22,6 +22,9 @@ const FIELDS = [
   'tradeline_limit',
   'tradeline_age',
   'tradeline_price',
+  'tradeline_id',
+  'tradeline_requested',
+  'order_type',
   'page_url',
 ] as const
 
