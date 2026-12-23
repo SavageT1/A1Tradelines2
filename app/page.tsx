@@ -85,9 +85,9 @@ export default function Page() {
       <section id="check-availability" className="scroll-mt-24 border-b border-border">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:px-10 lg:py-24">
           <div>
-            <p className="font-mono text-sm uppercase tracking-[0.22em] text-primary">Check availability</p>
-            <h2 className="mt-4 text-4xl font-semibold tracking-[-0.05em] lg:text-5xl">Reserve your tradeline — no obligation.</h2>
-            <p className="mt-5 max-w-md text-base leading-7 text-muted-foreground">Tell us what you are looking for and we will match you with the best available lines. No phone call required, and no payment is collected until you confirm your pick is the right fit.</p>
+            <p className="font-mono text-sm uppercase tracking-[0.22em] text-primary">Order your tradeline</p>
+            <h2 className="mt-4 text-4xl font-semibold tracking-[-0.05em] lg:text-5xl">Pick your tradeline. Submit your order.</h2>
+            <p className="mt-5 max-w-md text-base leading-7 text-muted-foreground">Choose the exact tradeline you want below and submit your order — no payment now, no phone call. We confirm the spot is available, then email your invoice to complete the order.</p>
             <ul className="mt-8 grid gap-3 text-sm text-muted-foreground">
               <li className="flex items-center gap-2"><Check className="size-4 shrink-0 text-primary" /> No SSN needed to check availability</li>
               <li className="flex items-center gap-2"><Check className="size-4 shrink-0 text-primary" /> No credit pull</li>

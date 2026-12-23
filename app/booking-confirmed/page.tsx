@@ -7,7 +7,7 @@ import { CallLink } from '@/components/call-link'
 import { site } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Booking confirmed — A1 Tradelines',
+  title: 'Order received — A1 Tradelines',
   description: 'Your request has been received. We will be in touch shortly with your options and next steps.',
   // Thank-you page: reachable only as a post-submit redirect, not indexed.
   robots: { index: false, follow: false },
@@ -24,11 +24,12 @@ export default function BookingConfirmedPage() {
           Check availability
         </p>
         <h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
-          Request received.
+          Order received.
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-7 text-muted-foreground">
-          Thanks for reaching out — we&rsquo;ll review availability and be in touch shortly with your
-          options and next steps. No phone call required.
+          Thanks — we&rsquo;ll confirm availability and email your invoice to complete your order.
+          If you didn&rsquo;t pick a specific tradeline, we&rsquo;ll send options that fit your
+          goals. No phone call required.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <CallLink

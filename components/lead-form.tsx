@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, Loader2 } from 'lucide-react'
 import { site } from '@/lib/site'
 import { trackEvent } from '@/lib/analytics'
@@ -20,6 +20,18 @@ const SERVICES = [
   'Business Credit Consulting',
   'ALL',
 ]
+
+type InventoryOption = {
+  id: string
+  lender: string
+  limit: number
+  price: number
+  accountAge: string
+  cycles: number
+  spots: number
+}
+
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`
 
 const inputClass =
   'w-full rounded-lg border border-border bg-white px-4 py-3 text-base text-neutral-900 placeholder:text-neutral-500 outline-none transition-shadow focus:border-primary focus:ring-2 focus:ring-primary/30'
@@ -41,6 +53,49 @@ export function LeadForm({
   const [consentNonMarketing, setConsentNonMarketing] = useState(false)
   const [consentMarketing, setConsentMarketing] = useState(false)
   const [company, setCompany] = useState('') // honeypot
+  const [options, setOptions] = useState<InventoryOption[]>([])
+  const [pickedId, setPickedId] = useState('')
+
+  // Order picker: when no tradeline was pre-selected (homepage/contact form),
+  // load live inventory so the customer can choose exactly which tradeline
+  // they want to order. Checkout = submit the order; invoice comes by email.
+  useEffect(() => {
+    if (tradeline) return
+    let cancelled = false
+    fetch('/api/inventory')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.tradelines) return
+        const list = (data.tradelines as InventoryOption[])
+          .filter((t) => t.spots > 0)
+          .sort((a, b) => a.price - b.price)
+        setOptions(list)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [tradeline])
+
+  const picked = options.find((o) => o.id === pickedId)
+  const orderTradeline = tradeline
+    ? {
+        bank: tradeline.bank,
+        limit: tradeline.limit,
+        age: tradeline.age,
+        price: tradeline.price,
+        id: '',
+      }
+    : picked
+      ? {
+          bank: picked.lender,
+          limit: picked.limit,
+          age: picked.accountAge,
+          price: picked.price,
+          id: picked.id,
+        }
+      : undefined
+  const isOrder = Boolean(orderTradeline)
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
   const [error, setError] = useState('')
 
@@ -76,10 +131,15 @@ export function LeadForm({
           quiz_goal: answers?.goal ?? '',
           quiz_timeline: answers?.timeline ?? '',
           quiz_budget: answers?.budget ?? '',
-          tradeline_bank: tradeline?.bank ?? '',
-          tradeline_limit: tradeline ? String(tradeline.limit) : '',
-          tradeline_age: tradeline?.age ?? '',
-          tradeline_price: tradeline ? String(tradeline.price) : '',
+          tradeline_bank: orderTradeline?.bank ?? '',
+          tradeline_limit: orderTradeline ? String(orderTradeline.limit) : '',
+          tradeline_age: orderTradeline?.age ?? '',
+          tradeline_price: orderTradeline ? String(orderTradeline.price) : '',
+          tradeline_id: orderTradeline?.id ?? '',
+          tradeline_requested: orderTradeline
+            ? `${orderTradeline.bank} — ${usd(orderTradeline.limit)} limit · ${orderTradeline.age} old · ${usd(orderTradeline.price)}`
+            : '',
+          order_type: isOrder ? 'Order — send invoice' : 'Check availability',
           page_url: window.location.href,
           company,
         }),
@@ -145,6 +205,33 @@ export function LeadForm({
             required
           />
         </div>
+
+        {!tradeline && (
+          <div>
+            <label htmlFor="lead-tradeline" className={labelClass}>
+              Which tradeline do you want?
+            </label>
+            <select
+              id="lead-tradeline"
+              value={pickedId}
+              onChange={(e) => setPickedId(e.target.value)}
+              className={inputClass}
+            >
+              <option value="">Not sure yet — help me choose</option>
+              {options.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.lender} — {usd(o.limit)} limit · {o.accountAge} old · {usd(o.price)} ·{' '}
+                  {o.cycles} cycles
+                </option>
+              ))}
+            </select>
+            <p className="mt-1.5 text-xs leading-5 text-neutral-600">
+              {options.length > 0
+                ? 'Live inventory, lowest price first. No payment now — submit your order and we email your invoice after confirming availability.'
+                : 'No payment now — submit your order and we email your invoice after confirming availability.'}
+            </p>
+          </div>
+        )}
 
         <fieldset>
           <legend className={labelClass}>Services Requested</legend>
@@ -224,7 +311,8 @@ export function LeadForm({
             </>
           ) : (
             <>
-              Check availability <ArrowRight className="ml-2 size-4" />
+              {isOrder ? 'Submit my order' : 'Check availability'}{' '}
+              <ArrowRight className="ml-2 size-4" />
             </>
           )}
         </button>

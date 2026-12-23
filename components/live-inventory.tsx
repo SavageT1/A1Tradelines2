@@ -358,7 +358,7 @@ export function LiveInventory() {
                             onClick={() => setBookingOpen(true)}
                             className="inline-flex items-center rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
                           >
-                            Reserve my tradeline — no obligation <ArrowUpRight className="ml-1 size-4" />
+                            Order this tradeline — pay by invoice <ArrowUpRight className="ml-1 size-4" />
                           </button>
                         </div>
                       </div>

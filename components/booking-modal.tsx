@@ -83,13 +83,15 @@ export function BookingModal({
           <h1 className="text-balance text-3xl font-semibold tracking-[-0.04em]">{isCallback ? 'Have us call you back' : 'Check availability'}</h1>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
             {isCallback
-              ? 'Drop your details below and a specialist will call you back. No pressure, and no payment talk until you decide a tradeline is the right fit.'
-              : 'Share your details below and one of our specialists will reach out to confirm the tradelines that fit your goals. No payment is collected until you confirm your pick is the right fit.'}
+              ? 'Drop your details below and we will reach out by email. No pressure, and no payment until you decide a tradeline is the right fit.'
+              : tradeline
+                ? 'This submits your order — no payment now. We confirm the spot is available, then email your invoice to complete the order.'
+                : 'Share your details below and we will confirm the tradelines that fit your goals by email. No payment is collected until you confirm your pick.'}
           </p>
 
           {tradeline && (
             <>
-              <p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-primary">You&rsquo;re asking about</p>
+              <p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-primary">Your order</p>
               <div className="mt-3 rounded-xl border border-border bg-secondary/50 px-4 py-3">
                 <p className="text-sm font-medium leading-snug">
                   {tradeline.bank} — {usd(tradeline.limit)} limit · {tradeline.age} old · {usd(tradeline.price)}
