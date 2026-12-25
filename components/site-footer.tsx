@@ -27,6 +27,7 @@ const columns = [
     heading: 'Learn',
     links: [
       { href: '/how-tradelines-work', label: 'How tradelines work' },
+      { href: '/how-much-do-tradelines-cost', label: 'How much do tradelines cost?' },
       { href: '/authorized-user-tradelines', label: 'Authorized user tradelines' },
       { href: '/tradelines-for-mortgage', label: 'Tradelines for a mortgage' },
       { href: '/tradelines-for-auto-loans', label: 'Tradelines for auto loans' },

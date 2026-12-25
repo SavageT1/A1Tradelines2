@@ -21,7 +21,7 @@ export type ServiceContent = {
   faqs: { question: string; answer: string }[]
 }
 
-const ORDER_FORM_SLUGS = ['aged-tradelines', 'tradelines']
+const ORDER_FORM_SLUGS = ['aged-tradelines', 'tradelines', 'buy-tradelines']
 
 export function ServicePage({ content }: { content: ServiceContent }) {
   const showOrderForm = ORDER_FORM_SLUGS.includes(content.slug)

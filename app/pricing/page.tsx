@@ -6,6 +6,7 @@ import { ArrowUpRight, ShieldCheck } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { BookingModal } from '@/components/booking-modal'
+import { OrderCtaSection } from '@/components/order-cta-section'
 import { site } from '@/lib/site'
 import { useState } from 'react'
 import type { Tradeline } from '@/app/api/inventory/route'
@@ -86,6 +87,8 @@ export default function PricingPage() {
         </Link>
       </section>
 
+      <OrderCtaSection source="pricing_page" />
+
       <SiteFooter />
       <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} source="pricing" />
     </main>
@@ -96,5 +99,5 @@ const faqs = [
   { question: 'Why do prices differ between tradelines?', answer: 'Price reflects account age, credit limit, and demand. Older tradelines with higher limits generally cost more.' },
   { question: 'Are there any hidden fees?', answer: 'No. The price you see for each tradeline is the price you pay. Any add-ons are always shown before you confirm.' },
   { question: 'What does posting protection cover?', answer: 'If your tradeline appears on fewer than two of your three credit reports by the end of the listed reporting window, we will refund the full price you paid for that tradeline. If it appears on any two or all three reports from Experian, Equifax and TransUnion, no refund is due under posting protection.' },
-  { question: 'When do I pay?', answer: 'Never up front. You reserve a tradeline for free, a specialist confirms it fits your goals, and only then is payment collected.' },
+  { question: 'When do I pay?', answer: 'No payment when you order. Submit your order online, we confirm the spot is available, then email your invoice. You pay the invoice to complete the order — no phone call required.' },
 ]

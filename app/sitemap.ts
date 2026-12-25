@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/tradelines-for-mortgage',
     '/tradelines-for-auto-loans',
     '/how-tradelines-work',
+    '/how-much-do-tradelines-cost',
     '/blog',
     '/blog/credit-report-checklist-before-buying-tradeline',
     '/links',
