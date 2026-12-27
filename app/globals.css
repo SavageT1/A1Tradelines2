@@ -295,3 +295,12 @@ footer#contact { background: #edf0f3; }
   nav[aria-label="Quick contact actions"] a:not(:last-child) { flex-direction: column; }
   nav[aria-label="Quick contact actions"] a:last-child { padding: 0; gap: 0; }
 }
+
+/* Simulator step-3 empty state sits directly on the dark section —
+   give it a light card so text is readable (flagged Dec 27, 2026). */
+#simulator .border-dashed {
+  background: #fff;
+  color: var(--foreground);
+  border-color: #b9c4c9;
+}
+#simulator section > p.font-mono { color: var(--mint); }
