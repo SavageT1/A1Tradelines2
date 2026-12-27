@@ -24,25 +24,20 @@ export default function SimulatorPage() {
     <main className="min-h-screen bg-background text-foreground">
       <SiteHeader />
 
-      <section className="mx-auto max-w-7xl px-6 pb-10 pt-16 lg:px-10 lg:pb-14 lg:pt-24">
-        <div className="max-w-3xl">
-          <img
-            src="/brand/a1-wizard-monogram.svg"
-            alt="Tradeline Wizard monogram"
-            className="mb-6 h-20 w-auto sm:h-24"
-          />
-          <p className="mb-6 flex items-center gap-2 font-mono text-sm uppercase tracking-[0.22em] text-primary">
+      <section className="mx-auto max-w-7xl px-6 pb-10 pt-16 text-center lg:px-10 lg:pb-14 lg:pt-24">
+        <div className="mx-auto max-w-3xl">
+          <p className="mb-6 flex items-center justify-center gap-2 font-mono text-sm uppercase tracking-[0.22em] text-primary">
             <Sparkles className="size-4" /> Tradeline Wizard
           </p>
           <h1 className="text-balance font-sans text-5xl font-semibold leading-[0.98] tracking-[-0.06em] sm:text-6xl lg:text-7xl">
             Tradeline Wizard <span className="text-primary">Score Simulator.</span>
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-7 text-muted-foreground">
+          <p className="mx-auto mt-8 max-w-2xl text-lg leading-7 text-muted-foreground">
             See what a tradeline could do for your credit. Pick a real tradeline from our live
             inventory, enter a few rough numbers, and get an instant estimate of how your
             utilization and average account age could change. Free, anonymous, no SSN, no credit pull.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <a
               href="#simulator"
               className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
@@ -65,7 +60,7 @@ export default function SimulatorPage() {
 
       <section className="border-t border-border bg-secondary/30">
         <div className="mx-auto max-w-5xl px-6 py-16 lg:px-10 lg:py-20">
-          <p className="mb-6 flex items-center gap-2 font-mono text-sm uppercase tracking-[0.22em] text-primary">
+          <p className="mb-6 flex items-center justify-center gap-2 font-mono text-sm uppercase tracking-[0.22em] text-primary">
             <Info className="size-4" /> How the estimate works
           </p>
           <div className="grid gap-6 sm:grid-cols-3">
@@ -103,11 +98,10 @@ export default function SimulatorPage() {
       <section className="mx-auto max-w-5xl px-6 py-16 lg:px-10 lg:py-20">
         <div className="rounded-2xl border border-border bg-card p-8 text-center sm:p-12">
           <h2 className="text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-            Like what you see? <span className="text-primary">Reserve it free.</span>
+            Like what you see? <span className="text-primary">Order it today.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-            Reserving costs nothing. A specialist confirms availability and fit first — payment only
-            happens after you confirm your pick.
+            Submit your order online — no payment now, no phone call. We confirm availability and email your invoice.
           </p>
           <div className="mt-8">
             <ContactCtas
@@ -118,7 +112,7 @@ export default function SimulatorPage() {
                   href="/inventory"
                   className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
                 >
-                  Compare &amp; reserve <ArrowUpRight className="ml-1 size-4" />
+                  Compare &amp; order <ArrowUpRight className="ml-1 size-4" />
                 </Link>
               }
             />

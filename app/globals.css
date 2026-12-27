@@ -304,3 +304,92 @@ footer#contact { background: #edf0f3; }
   border-color: #b9c4c9;
 }
 #simulator section > p.font-mono { color: var(--mint); }
+
+/* ============================================================
+   A1 design system — one theme site-wide (Dec 27, 2026, T's call):
+   black / white / mint-teal / gray. Clean, Apple/Webflow feel:
+   generous whitespace, soft shadows, gentle scroll reveals.
+   ============================================================ */
+:root {
+  --background: #f7f8fa;
+  --foreground: #15161a;
+  --card: #ffffff;
+  --primary: #15161a;
+  --primary-foreground: #ffffff;
+  --secondary: #e8f2ef;
+  --muted: #eef1f3;
+  --muted-foreground: #565d66;
+  --border: #dde3e6;
+  --mint: #aff6da;
+  --teal: #14765f;
+  --teal-soft: #e2faef;
+}
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* Simulator: light mint panel everywhere — no black slab */
+#simulator {
+  background: linear-gradient(180deg, #eef7f3 0%, #f7f8fa 100%);
+  color: var(--foreground);
+}
+#simulator > div > p.font-mono { color: var(--teal); }
+#simulator > div > p.text-muted-foreground { color: var(--muted-foreground); }
+#simulator section > p.font-mono { color: var(--teal); }
+#simulator .border-dashed { background: #fff; border-color: #b9c4c9; }
+
+/* Consistent surfaces */
+.bg-card, form, .reveal-grid > article {
+  border-radius: 1.4rem;
+  box-shadow: 0 10px 34px rgb(21 22 26 / 0.06);
+}
+section { position: relative; }
+
+/* Buttons: black pill, soft lift */
+a.bg-primary, button.bg-primary {
+  background-image: linear-gradient(#2b2e35, #15161a);
+  transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s;
+  box-shadow: 0 6px 18px rgb(21 22 26 / 0.18);
+}
+a.bg-primary:hover, button.bg-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgb(21 22 26 / 0.22);
+}
+
+/* Gentle scroll reveal, Webflow-style (progressive enhancement) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main section, main article {
+      animation: a1-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+@keyframes a1-rise {
+  from { opacity: 0; translate: 0 26px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Header: frosted glass */
+header.sticky {
+  background-color: rgb(247 248 250 / 82%);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+}
+
+/* Inputs: clean, teal focus */
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  background: #fff;
+  border-color: var(--border);
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--teal) !important;
+  box-shadow: 0 0 0 4px rgb(175 246 218 / 0.55);
+  outline: none;
+}
+
+/* Footer + tinted sections stay in-family */
+footer#contact { background: #eef1f3; }
+#check-availability { background: linear-gradient(180deg, #eef7f3, #f7f8fa); }
+#inventory { background: #eef4f2; }
