@@ -361,7 +361,7 @@ a.bg-primary:hover, button.bg-primary:hover {
     main section, main article {
       animation: a1-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 32%;
+      animation-range: entry 0% entry 18%;
     }
   }
 }
@@ -393,3 +393,18 @@ input:focus, select:focus, textarea:focus {
 footer#contact { background: #eef1f3; }
 #check-availability { background: linear-gradient(180deg, #eef7f3, #f7f8fa); }
 #inventory { background: #eef4f2; }
+
+/* Marquee cards in-family: mint-teal gradients, no dark green/gold */
+.marquee-card--dark, .marquee-card--primary {
+  background: linear-gradient(140deg, #2b2e35, #15161a 62%, #243b36);
+}
+.marquee-card--forest { background: linear-gradient(130deg, #539984, #14765f); }
+.marquee-card--ivory, .marquee-card--sage { background: linear-gradient(130deg, #aff6da, #539984); color: #15161a; }
+
+/* Score journey meter: smaller, tucked, translucent */
+.score-meter {
+  scale: .88; transform-origin: bottom left;
+  background: rgb(255 255 255 / 88%);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgb(21 22 26 / 0.12);
+}
